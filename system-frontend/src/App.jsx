@@ -22,6 +22,7 @@ import AdminDashboard from "./pages/admin/Dashboard";
 import Accounts from "./pages/admin/Accounts";
 import Reservations from "./pages/admin/Reservations";
 import Complaints from "./pages/admin/Complaints";
+import Reports from "./pages/admin/Reports";
 import Notify from "./pages/admin/Notify";
 import Analytics from "./pages/admin/Analytics";
 
@@ -65,6 +66,7 @@ export default function App() {
         <Route path="accounts" element={<Accounts />} />
         <Route path="reservations" element={<Reservations />} />
         <Route path="complaints" element={<Complaints />} />
+        <Route path="reports" element={<Reports />} />
         <Route path="notify" element={<Notify />} />
         <Route path="analytics" element={<Analytics />} />
       </Route>

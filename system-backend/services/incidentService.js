@@ -64,3 +64,22 @@ export async function history(tanodId) {
   return rows.map(dto);
 }
 
+// ---------------- admin ----------------
+export async function listAll(status) {
+  const rows = await query(SELECT + (status ? " WHERE i.status = ?" : "") + " ORDER BY i.id DESC", status ? [status] : []);
+  return rows.map(dto);
+}
+
+// Close the case: the report is closed and the complaint it came from is marked resolved.
+export async function close(id) {
+  const r = await query("UPDATE incident_reports SET status = 'Closed' WHERE id = ? AND status = 'Submitted'", [id]);
+  if (!r.affectedRows) throw new HttpError(409, "This report is already closed or does not exist.");
+  const [i] = await query(SELECT + " WHERE i.id = ?", [id]);
+  if (i.complaint_id) {
+    await query("UPDATE complaints SET status = 'Resolved' WHERE id = ? AND status = 'Report submitted'", [i.complaint_id]);
+    const [c] = await query("SELECT user_id FROM complaints WHERE id = ?", [i.complaint_id]);
+    if (c) await notify(c.user_id, "success", "Complaint resolved", `${refNo("CMP", i.complaint_id)} · the barangay closed your case.`);
+  }
+  await notify(i.tanod_id, "success", "Case closed", `The admin closed ${refNo("INC", id)}. Thank you for your report.`);
+  return dto(i);
+}

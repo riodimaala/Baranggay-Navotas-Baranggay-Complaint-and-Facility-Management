@@ -25,6 +25,8 @@ router.patch("/complaints/:id/dispatch", c.dispatchComplaint); // { tanodId }
 router.patch("/complaints/:id/resolve", c.resolveComplaint);
 router.patch("/complaints/:id/reject", c.rejectComplaint); // { reason }
 
+router.get("/reports", c.listReports);
+router.patch("/reports/:id/close", c.closeReport);
 
 router.get("/notices", c.listNotices);
 router.post("/notices", c.createNotice); // { audience, type, title, message }

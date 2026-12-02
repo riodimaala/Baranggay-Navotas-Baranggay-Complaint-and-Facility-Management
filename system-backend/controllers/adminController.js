@@ -1,6 +1,7 @@
 import * as accounts from "../services/accountService.js";
 import * as reservations from "../services/reservationService.js";
 import * as complaints from "../services/complaintService.js";
+import * as incidents from "../services/incidentService.js";
 import * as notices from "../services/noticeService.js";
 import * as stats from "../services/analyticsService.js";
 
@@ -29,6 +30,8 @@ export const dispatchComplaint = async (req, res) => res.json(await complaints.d
 export const resolveComplaint = async (req, res) => res.json(await complaints.resolve(id(req)));
 export const rejectComplaint = async (req, res) => res.json(await complaints.reject(id(req), body(req).reason));
 
+export const listReports = async (req, res) => res.json(await incidents.listAll(req.query.status));
+export const closeReport = async (req, res) => res.json(await incidents.close(id(req)));
 
 export const listNotices = async (_req, res) => res.json(await notices.listAll());
 export const createNotice = async (req, res) => res.status(201).json(await notices.create(req.user, body(req)));
